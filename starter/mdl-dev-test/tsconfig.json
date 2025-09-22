@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",
+    "jsx": "react-jsx",
+    "moduleResolution": "bundler",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    },
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": false,
+  "lib": ["DOM", "ESNext"],
+  "types": ["vite/client", "node", "react", "react-dom"],
+    "noEmit": true
+  },
+  "include": ["src", "types", "../../api/types"]
+}
