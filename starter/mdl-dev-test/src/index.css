@@ -1,39 +1,92 @@
 :root{
-  --bg:#f7f8fb; --card:#fff; --text:#111827; --muted:#6b7280;
-  --border:#e5e7eb; --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 16px rgba(16,24,40,.06);
-  --star:#f59e0b; --primary:#1d4ed8; --primaryText:#fff;
+  /* Color tokens */
+  --bg: #F7F7F8;
+  --card: #FFFFFF;
+  --text: #111827;
+  --muted: #6B7280;
+  --border: #E5E7EB; /* neutral light */
+  --primary: #1D4ED8;
+  --primaryText: #FFFFFF;
+  --star: #F59E0B;
+
+  /* Layout / spacing */
+  --container-max-width: 1180px;
+  --container-padding: 24px;
+  --gap-md: 24px;
+  --space-xs: 6px;
+  --space-sm: 10px;
+  --space-md: 14px;
+
+  /* Radius */
+  --radius-lg: 18px; /* primary card radius used across app */
+  --radius-md: 8px;
+  --radius-sm: 6px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(16,24,40,0.06);
+  --shadow-md: 0 4px 16px rgba(16,24,40,0.06);
+
+  /* Other */
+  --z-dropdown: 40;
 }
 
-*{box-sizing:border-box}
+* { box-sizing: border-box; }
 html,body,#root{height:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif}
 
 /* Header */
 .app-header{
-  display:flex;align-items:center;gap:14px;
-  padding:14px 20px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px var(--container-padding);
   background:#f3f4f6;
-  /*background:#ef4444;*/
-  border-bottom:1px solid var(--border);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  width:100%;
+  box-sizing: border-box;
 }
-.brand{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--text)}
-.brand-badge{
-  width:20px;height:20px;
-  border-radius:6px;
-  background:linear-gradient(135deg,#ef4444,#3b82f6)
+
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text)}
+.brand-logo{
+  width:28px;height:28px;flex:0 0 auto;border-radius:6px;object-fit:cover;
 }
 .header-title{
   font-weight:700;
-  font-size:15px;
+  font-size:13px;
   letter-spacing:0.02em;
-  color:#4b5563
+  color:#4b5563;
+  flex:0 0 auto;
+}
+
+/* Brand name split styling: darker/heavier for 'matchday', lighter/thinner for 'live' */
+.brand-name{display:inline-flex;align-items:baseline;gap:0}
+.brand-part{font-size:15px;line-height:1}
+.brand-part--dark{color:#374151;font-weight:700}
+.brand-part--light{color:#6b7280;font-weight:300;margin-left:2px}
+
+/* Controls container used in header */
+.controls{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* Responsive adjustments */
+@media (max-width: 1024px){
+  .page.wrap{grid-template-columns: 1fr; gap:24px}
+  .controls{gap:8px}
+  .brand-logo{width:24px;height:24px}
+  .controls-row input[type="search"]{min-width:120px}
+  .controls-row select{min-width:90px}
+  .page.wrap{padding:0 16px}
+  .side-card{width:100%}
 }
 
 /* Page grid: list left, watchlist right */
 .page.wrap{
-  max-width:1100px;margin:18px auto;padding:0 16px;
-  display:grid;grid-template-columns: 1fr 320px; gap:16px;
+  max-width:1180px; margin:18px auto; padding:0 24px;
+  display:grid; grid-template-columns: 1fr 320px; gap:24px;
 }
+
+/* If header is placed inside .page, give it breathing room */
+.page > .app-header{ margin-bottom: 0; grid-column: 1 / -1; }
 
 /* Controls (top right of header) */
 .controls-row {
@@ -51,7 +104,118 @@ body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-
   color: var(--muted);
   font-size: 14px;
   white-space: nowrap;
+  margin-right: 6px;
+  font-weight: 600;
 }
+/* Custom select styles */
+.custom-select{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.custom-select-label{
+  display:inline-block;
+  color:var(--muted);
+  font-size:14px;
+  white-space:nowrap;
+  margin-right:6px;
+  font-weight:600;
+}
+.custom-select-trigger{
+  background:#f8fafc;
+  border:1px solid var(--border);
+  padding:8px 6px; /* small horizontal padding */
+  border-radius:8px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  color:var(--text);
+  min-width:0;
+  width:auto;
+  text-align:left;
+}
+/* Hide the visual caret triangle inside the trigger while keeping markup for accessibility */
+.custom-select-trigger .caret{display:none}
+
+/* Dropdown list: default absolute placement anchored to container */
+.custom-select-list{
+  position:absolute;
+  left:0;
+  top:calc(100% + 6px);
+  background:#374151;
+  color:#fff;
+  border-radius:8px;
+  list-style:none;
+  padding:6px 6px;
+  box-shadow:var(--shadow-sm);
+  z-index:40;
+  min-width:0; /* allow content-width */
+  max-width:calc(100vw - 32px);
+    box-shadow:var(--shadow-sm);
+  overflow:auto;
+  box-sizing:border-box;
+}
+
+/* Right-align relative to the container when the inline style sets right:0 */
+.custom-select-list[style*="right: 0"], .custom-select-list[style*="right:0"]{
+  left:auto;
+  right:0;
+  transform-origin: top right;
+}
+
+/* Fixed-position fallback: keep visuals consistent and allow inline width/right to apply */
+.custom-select-list[style*="position: fixed"]{
+  border-radius:8px;
+  min-width:0 !important;
+  max-width:calc(100vw - 32px);
+  box-sizing:border-box;
+}
+
+.custom-select-item{
+  padding:8px 10px;
+  cursor:pointer;
+  border-radius:6px;
+  color:inherit;
+}
+.custom-select-item{
+    border-radius:var(--radius-md);
+  cursor:pointer;
+  border-radius:6px;
+  color:inherit;
+}
+.custom-select-item:hover{
+  background: var(--primary);
+  color: var(--primaryText);
+  cursor: pointer;
+}
+.custom-select-item.selected,
+.custom-select-item[aria-selected="true"]{
+  font-weight:700;
+  background: var(--primary);
+  color: var(--primaryText);
+}
+
+/* When hovering a different item, avoid showing the previously-selected blue state */
+.custom-select-list.hide-selected .custom-select-item.selected,
+.custom-select-list.hide-selected .custom-select-item[aria-selected="true"]{
+  background: transparent;
+  color: inherit;
+  font-weight:600;
+}
+
+/* Focus styles for accessibility */
+.custom-select-trigger:focus-visible{
+  outline: 2px solid rgba(29,78,216,0.18);
+  box-shadow: 0 0 0 4px rgba(29,78,216,0.06);
+}
+.custom-select-item:focus{outline:none;background:rgba(255,255,255,0.08)}
+.custom-select-item:focus-visible{
+  outline: 2px solid rgba(29,78,216,0.18);
+  box-shadow: 0 0 0 3px rgba(29,78,216,0.06);
+}
+
 .controls-row input[type="search"], .controls-row select{
   background:#fff;
   color:var(--text);
@@ -61,6 +225,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-
   outline:none;
   font-size:14px;
 }
+.controls-row input[type="search"]{min-width:160px}
 .controls-row input[type="search"]{
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='1.5' stroke='%236B7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z' /%3E%3C/svg%3E");
   background-position: 12px center;
@@ -71,10 +236,25 @@ body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-
 .controls-row select{
   padding-right: 12px;
   cursor: pointer;
-  min-width:80px;
+  min-width:100px;
   appearance: none;
   -webkit-appearance: none;
   background-image: none;
+  background: #f8fafc; /* light default behind the control */
+  color: var(--text);
+  border-radius:8px;
+}
+
+/* Style the native option list where supported */
+.controls-row select option{
+  background: #374151; /* medium-dark grey */
+  color: #fff;
+}
+
+/* Focus state for accessibility */
+.controls-row select:focus{
+  outline: 2px solid rgba(29,78,216,0.18);
+  box-shadow: 0 0 0 3px rgba(29,78,216,0.06);
 }
 .controls-row input::placeholder{color:var(--muted)}
 .controls-row input:focus, .controls-row select:focus {
@@ -82,13 +262,41 @@ body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-
   box-shadow: 0 0 0 1px var(--accent);
 }
 
-/* Card list */
-.card-list{display:flex;flex-direction:column;gap:12px}
-.movie-card{
-  background:var(--card);border:1px solid var(--border);border-radius:12px;
-  box-shadow: var(--shadow); padding:10px 12px;
+.movies-list{
+  background: var(--card);
+  border: 1px solid var(--border); /* light neutral */
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  grid-column: 1 / 2;
+  padding: 10px; /* inside the list */
+  margin: 0; /* rely on grid gap for spacing */
+}
+
+.movies-list .card-list{display:flex;flex-direction:column}
+
+/* Movie rows: no outer borders; use full-width dividers between rows */
+.movies-list .movie-card{
+  background: transparent; /* rows sit on white card */
+  border: none;
+    padding: var(--space-sm) calc(var(--space-sm) + 2px);
+  box-shadow: none;
+  padding: 10px 12px;
   display:flex;gap:12px;align-items:stretch;
   position:relative;
+}
+
+.movies-list .card-list > .movie-card + .movie-card{
+  border-top: 1px solid #E5E7EB;
+}
+
+/* Remove divider after the last child */
+.movies-list .card-list > .movie-card:last-child{
+  border-bottom: none;
+}
+
+/* Hover for a row */
+.movies-list .card-list > .movie-card:hover{
+  background: #F9FAFB;
 }
 .poster{
   width:48px;height:72px;border-radius:6px;object-fit:cover;flex:0 0 auto;
@@ -160,9 +368,13 @@ body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-
 
 /* Watchlist side card */
 .side-card{
-  background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);
+  background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-sm);
   padding:12px;
+  margin: 0; /* align to top of grid cell */
 }
+
+/* ensure the aside content sits in the right column */
+aside{ grid-column: 2 / 3; }
 .side-card h3{margin:0 0 8px 0;font-size:14px;font-weight:700;color:#374151}
 .side-empty{color:var(--muted);font-size:13px}
 
@@ -172,7 +384,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-
 }
 .detail-card{
   width:560px; max-width:100%;
-  background:var(--card); border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow);
+  background:var(--card); border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow-sm);
   padding:28px; text-align:center;
 }
 .detail-poster{
@@ -212,3 +424,6 @@ body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-
 
 /* Utility */
 .hidden{display:none}
+
+/* Screen-reader only (visually hidden but accessible) */
+.sr-only{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap;border:0;padding:0;margin:-1px}

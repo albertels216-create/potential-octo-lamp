@@ -2,7 +2,7 @@
 import React, { useMemo, useState } from 'react';
 import movieList from './data/movieList';
 import FiltersBar from './components/FiltersBar';
-import SortSelect from './components/SortSelect';
+import CustomSelect from './components/CustomSelect';
 import MoviesTable from './components/MoviesTable';
 import WatchlistTable from './components/WatchlistTable';
 import useWatchlist from './state/useWatchlist';
@@ -42,7 +42,17 @@ export default function App() {
       <h1>Movies</h1>
       <div className="controls-row">
         <FiltersBar value={filterText} onChange={setFilterText} />
-        <SortSelect value={sortKey} onChange={setSortKey} />
+        <CustomSelect
+          id="sort-by"
+          label="Sort by"
+          value={sortKey}
+          onChange={setSortKey}
+          options={[
+            { value: 'rating', label: 'Rating' },
+            { value: 'rank', label: 'Rank' },
+            { value: 'releaseYear', label: 'Release Year' },
+          ]}
+        />
       </div>
 
       <MoviesTable

@@ -4,10 +4,14 @@ import { getMovies } from "../lib/api";
 import MoviesTable from "../components/MoviesTable";
 import WatchlistTable from "../components/WatchlistTable";
 import useWatchlist from "../state/useWatchlist";
+import CustomSelect from "../components/CustomSelect";
+import { useState } from "react";
 
 export default function MoviesPage() {
   const { data, isLoading, isError } = useQuery({ queryKey: ["movies"], queryFn: getMovies });
   const { watchlist, addToWatchlist, removeFromWatchlist } = useWatchlist();
+
+  const [sortBy, setSortBy] = useState('rank');
 
   if (isLoading) return <div style={{padding:20}}>Loading…</div>;
   if (isError) return <div style={{padding:20}}>Failed to load movies.</div>;
@@ -16,22 +20,33 @@ export default function MoviesPage() {
 
   return (
     <>
-      <header className="app-header">
+      <div className="page wrap">
+        <header className="app-header">
         <div className="brand">
-          <div className="brand-badge" />
-          <b>matchdaylive</b>
+          <img src="/logo.png" alt="matchdaylive logo" className="brand-logo" />
+          <div className="brand-name" aria-hidden>
+            <span className="brand-part brand-part--dark">matchday</span>
+            <span className="brand-part brand-part--light">live</span>
+          </div>
         </div>
         <div className="header-title">MOVIES</div>
-        <div className="controls">
+        <div className="controls controls-row">
           <input type="search" placeholder="Search…" aria-label="Search movies" />
-          <select defaultValue="rank" aria-label="Sort by">
-            <option value="rank">Rank</option>
-            <option value="rating">Rating</option>
-            <option value="releaseYear">Year</option>
-          </select>
+          <div className="sort-control">
+            <label htmlFor="sort-select">Sort by</label>
+            <CustomSelect
+              id="sort-select"
+              value={sortBy}
+              onChange={(v) => setSortBy(v)}
+              options={[
+                { value: 'rank', label: 'Rank' },
+                { value: 'rating', label: 'Rating' },
+                { value: 'releaseYear', label: 'Year' },
+              ]}
+            />
+          </div>
         </div>
-      </header>
-      <div className="page wrap">
+        </header>
         <div>
           <MoviesTable
             movies={movies}

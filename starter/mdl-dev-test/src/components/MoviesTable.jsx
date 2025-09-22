@@ -20,7 +20,8 @@ export default function MoviesTable({ movies, watchlist = [], onAdd, onRemove })
   const isInWatchlist = (id) => watchlist?.some?.(w => w.id === id);
 
   return (
-    <div className="card-list">
+    <div className="movies-list">
+      <div className="card-list">
       {movies.map((m) => {
         const poster = getPosterUrl(m);
         const inWL = isInWatchlist(m.id);
@@ -93,6 +94,7 @@ export default function MoviesTable({ movies, watchlist = [], onAdd, onRemove })
           No movies found.
         </div>
       )}
+      </div>
     </div>
   );
 }
